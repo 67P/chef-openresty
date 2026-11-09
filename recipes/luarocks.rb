@@ -58,7 +58,7 @@ bash 'compile-openresty-luarocks' do
       --lua-suffix=jit \\
       --with-lua-include=#{node['openresty']['source']['prefix']}/luajit/include/luajit-2.1 && \\
       make build}
-  not_if { ::File.exists?("#{src_filepath}/#{src_filename}/config.unix") && ::File.exists?("#{src_filepath}/#{src_filename}/src/bin/luarocks") }
+  not_if { ::File.exist?("#{src_filepath}/#{src_filename}/config.unix") && ::File.exist?("#{src_filepath}/#{src_filename}/src/bin/luarocks") }
   action :run
 end
 

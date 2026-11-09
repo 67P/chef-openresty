@@ -40,7 +40,7 @@ bash 'extract_upload_progress_module' do
     mv #{upm_extract_path}/*/* #{upm_extract_path}/
   EOH
 
-  not_if { ::File.exists?(upm_extract_path) }
+  not_if { ::File.exist?(upm_extract_path) }
 end
 
 node.run_state['openresty_configure_flags'] |= ["--add-module=#{upm_extract_path}"]

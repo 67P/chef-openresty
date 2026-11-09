@@ -117,7 +117,7 @@ subrequests_file = ::File.join(
   "nginx-#{node['openresty']['source']['version'].split('.').first(3).join('.')}",
   'src', 'http', 'ngx_http_request.h')
 
-if ::File.exists?(subrequests_file)
+if ::File.exist?(subrequests_file)
   subrequests_configured = ::File.read(subrequests_file).split("\n").grep(/NGX_HTTP_MAX_SUBREQUESTS/).first.split(/\s+/)[2].to_i
 else
   subrequests_configured = node['openresty']['max_subrequests']
@@ -221,7 +221,7 @@ link ::File.join(node['openresty']['source']['prefix'], 'luajit', 'bin', 'luajit
   to ::File.join(node['openresty']['source']['prefix'], 'luajit', 'bin', "luajit-#{node['openresty']['or_modules']['luajit_binary']}")
   only_if do
     node['openresty']['or_modules']['luajit'] &&
-    ::File.exists?(::File.join(node['openresty']['source']['prefix'], 'luajit', 'bin', "luajit-#{node['openresty']['or_modules']['luajit_binary']}"))
+    ::File.exist?(::File.join(node['openresty']['source']['prefix'], 'luajit', 'bin', "luajit-#{node['openresty']['or_modules']['luajit_binary']}"))
   end
 end
 

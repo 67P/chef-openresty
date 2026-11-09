@@ -39,7 +39,7 @@ bash 'extract_cache_purge_module' do
     mv #{cpm_extract_path}/*/* #{cpm_extract_path}/
   EOH
 
-  not_if { ::File.exists?(cpm_extract_path) }
+  not_if { ::File.exist?(cpm_extract_path) }
 end
 
 node.run_state['openresty_configure_flags'] |= ["--add-module=#{cpm_extract_path}"]
