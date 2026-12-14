@@ -31,8 +31,10 @@ execute "systemctl unmask openresty" do
 end
 
 package 'openresty' do
+  version node['openresty']['package']['version']
   notifies :run, "execute[systemctl mask openresty]", :before
   notifies :run, "execute[systemctl unmask openresty]", :immediately
+  notifies :restart, 'service[openresty]', :delayed
 end
 
 include_recipe 'openresty::ohai_plugin'

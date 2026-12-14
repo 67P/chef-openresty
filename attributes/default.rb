@@ -28,6 +28,12 @@ default['openresty']['source']['checksum']    = '946e1958273032db43833982e2cec07
 default['openresty']['source']['name']        = "%{file_prefix}-%{version}"
 default['openresty']['source']['url']         = "https://openresty.org/download/%{name}.tar.gz"
 
+# Pinned OpenResty package version from the official apt repo. 1.31.9.1 bundles
+# the nginx 1.31.9 core that fixes CVE-2026-123633 and CVE-2026-123007, which
+# allows HTTP/2 to be re-enabled. Bump this deliberately; remove the pin to
+# float on the latest release again.
+default['openresty']['package']['version'] = "1.31.9.1-1~#{node['lsb']['codename']}1"
+
 # Directories
 default['openresty']['dir']                   = '/etc/nginx'
 default['openresty']['log_dir']               = '/var/log/nginx'
